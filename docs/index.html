@@ -12,7 +12,6 @@
 </head>
 <body class="page">
 
-  <!-- ШАПКА -->
   <header class="header">
     <a href="index.html" class="header__logo-link"> TravelLog</a>
     <nav class="nav-menu">
@@ -30,7 +29,6 @@
     </div>
   </header>
 
-  <!-- HERO СЕКЦИЯ -->
   <section class="hero">
     <div class="hero__bg" style="background-image: url('https://c.pxhere.com/photos/24/ed/sunset_coast_village_ocean_sea_nature_sky_outdoors-678450.jpg!d');"></div>
     <div class="hero__overlay"></div>
@@ -40,17 +38,17 @@
 
       <div class="hero__stats">
         <div class="stat-box">
-          <div class="stat-number">195</div>
+          <div class="stat-number" id="total-countries">195</div>
           <div class="stat-label">стран в мире</div>
           <div class="stat-desc">все ждут вас</div>
         </div>
         <div class="stat-box">
-          <div class="stat-number">42</div>
+          <div class="stat-number" id="visited-count">0</div>
           <div class="stat-label">посещено</div>
           <div class="stat-desc">вашими ногами</div>
         </div>
         <div class="stat-box">
-          <div class="stat-number">153</div>
+          <div class="stat-number" id="remaining-count">195</div>
           <div class="stat-label">ждут вас</div>
           <div class="stat-desc">вашего следа</div>
         </div>
@@ -60,7 +58,6 @@
     </div>
   </section>
 
-  <!-- НИЖНЯЯ СЕКЦИЯ — ТОЧНО КАК НА ФОТО -->
   <main class="features-section">
     <div class="section-container">
       <div class="feature-row">
@@ -78,5 +75,28 @@
   </main>
 
   <script src="js/main.js"></script>
+  <script>
+  const TOTAL_COUNTRIES = 195;
+
+  function updateHomepageStats() {
+    try {
+      const data = JSON.parse(localStorage.getItem('travelLogData') || '{}');
+      const visitedCount = Object.values(data).filter(item => item.visited).length;
+      const remainingCount = TOTAL_COUNTRIES - visitedCount;
+
+      document.getElementById('visited-count').textContent = visitedCount;
+      document.getElementById('remaining-count').textContent = remainingCount;
+      document.getElementById('total-countries').textContent = TOTAL_COUNTRIES;
+    } catch (e) {
+      console.warn('Не удалось загрузить статистику:', e);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateHomepageStats);
+  } else {
+    updateHomepageStats();
+  }
+</script>
 </body>
 </html>

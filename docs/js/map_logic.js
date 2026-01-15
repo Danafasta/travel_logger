@@ -39,7 +39,6 @@ const COUNTRIES = {
   ZW: 'Зимбабве'
 };
 
-// Константы для цветов карты, соответствующие :root
 const MAP_COLORS = {
   visitedFill: '#dcfce7',
   visitedStroke: '#16a34a',
@@ -89,7 +88,6 @@ document.addEventListener('DOMContentLoaded', () => {
     mapContainer.style.transform = `translate(${clampedX}px, ${clampedY}px) scale(${scale})`;
   }
 
-  // Zoom управление
   document.getElementById('zoom-in')?.addEventListener('click', () => {
     scale = Math.min(scale + 0.2, 3);
     updateTransform();
@@ -107,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updateTransform();
   });
 
-  // Перетаскивание мышью
+
   mapContainer.addEventListener('mousedown', (e) => {
     isDragging = true;
     startX = e.clientX - currentOffsetX;
@@ -134,7 +132,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // --- ИНТЕРАКТИВНОСТЬ СТРАН ---
   function getCountryData(code) {
     const all = JSON.parse(localStorage.getItem('travelLogData') || '{}');
     return all[code] || { visited: false, review: '', rating: 0, photo: '' };
@@ -157,17 +154,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Обработка стран
   const paths = worldMap.querySelectorAll('path[id]');
   paths.forEach(path => {
     path.style.cursor = 'pointer';
     const code = path.id;
 
-    // Устанавливаем начальный стиль
     const data = getCountryData(code);
     updatePathStyle(path, data.visited);
 
-    // Наведение
     path.addEventListener('mouseenter', () => {
       const isCurrentlyVisited = getCountryData(code).visited;
       if (isCurrentlyVisited) {
@@ -177,19 +171,16 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Уход
     path.addEventListener('mouseleave', () => {
       const isCurrentlyVisited = getCountryData(code).visited;
       updatePathStyle(path, isCurrentlyVisited);
     });
 
-    // Клик
     path.addEventListener('click', () => {
       openCountryModal(code, COUNTRIES[code] || code);
     });
   });
 
-  // --- СТАТИСТИКА ---
   function updateStats() {
     const allData = JSON.parse(localStorage.getItem('travelLogData') || '{}');
     const visitedCountries = Object.values(allData).filter(item => item.visited);
@@ -232,7 +223,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   updateStats();
 
-  // --- МОДАЛЬНОЕ ОКНО ---
   function openCountryModal(code, name) {
     const data = getCountryData(code);
     let photoToDelete = false;
@@ -274,11 +264,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.body.appendChild(modal);
 
-    // Закрытие
     modal.querySelector('#close-btn').onclick = () => document.body.removeChild(modal);
     modal.onclick = (e) => { if (e.target === modal) document.body.removeChild(modal); };
 
-    // Оценка
     const ratingEl = modal.querySelector('#rating');
     const ratingInput = modal.querySelector('#rating-value');
     ratingEl.innerHTML = '★★★★★'.split('').map((star, i) =>
@@ -294,7 +282,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Удаление фото
     const deleteBtn = modal.querySelector('#delete-photo');
     if (deleteBtn) {
       deleteBtn.onclick = (e) => {
@@ -305,7 +292,6 @@ document.addEventListener('DOMContentLoaded', () => {
       };
     }
 
-    // Сохранение
     const saveBtn = modal.querySelector('#save-btn');
     saveBtn.onclick = () => {
       const visited = modal.querySelector('#visited-check').checked;
